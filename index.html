@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CÂN CHECK R8 — PANEL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05060b;
+            --panel: rgba(12, 16, 28, 0.94);
+            --line: rgba(0, 240, 255, 0.35);
+            --neon-c: #00f0ff;
+            --neon-p: #b026ff;
+            --neon-g: #00ff9d;
+            --neon-r: #ff2a6d;
+            --txt: #f3f7ff;
+            --sub: #7d89a6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(176, 38, 255, 0.16), transparent 40%),
+                radial-gradient(circle at 85% 0%, rgba(0, 240, 255, 0.18), transparent 45%),
+                var(--bg);
+            color: var(--txt);
+            font-family: 'Chakra Petch', sans-serif;
+            display: flex; justify-content: center; align-items: flex-start;
+            padding: 22px 14px 44px;
+        }
+        .hidden { display: none !important; }
+        #v23Frame { position: fixed; inset: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+        .shell {
+            width: 100%; max-width: 430px;
+            background: var(--panel);
+            border: 1.5px solid var(--line);
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 0 32px rgba(0, 240, 255, 0.12), inset 0 0 24px rgba(176, 38, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        .shell::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--neon-p), var(--neon-c), var(--neon-g));
+        }
+
+        .top {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            margin-bottom: 16px;
+        }
+        .brand {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px; font-weight: 900; letter-spacing: 0.08em;
+            color: var(--neon-c);
+            text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+        }
+        .badge {
+            font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+            border: 1px solid rgba(0, 255, 157, 0.45);
+            color: var(--neon-g); background: rgba(0, 255, 157, 0.08);
+        }
+
+        .kv {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(3, 5, 10, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        .kv span { color: var(--sub); }
+        .kv strong { color: var(--neon-c); }
+
+        input {
+            width: 100%; padding: 12px 14px; border-radius: 12px;
+            background: #04060d; border: 1.5px solid rgba(0, 240, 255, 0.32);
+            color: #fff; font-family: inherit; font-size: 13px; outline: none;
+            margin-bottom: 12px;
+        }
+        input:focus { border-color: var(--neon-c); box-shadow: 0 0 14px rgba(0, 240, 255, 0.25); }
+
+        .btn {
+            width: 100%; padding: 13px; border-radius: 12px; border: none;
+            font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 900;
+            letter-spacing: 0.08em; cursor: pointer; text-transform: uppercase;
+        }
+        .btn-go {
+            background: linear-gradient(90deg, var(--neon-c), var(--neon-p));
+            color: #05060b;
+        }
+        .btn-sub {
+            margin-top: 9px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--txt);
+        }
+        .btn-off {
+            margin-top: 9px;
+            background: rgba(255, 42, 109, 0.14);
+            border: 1px solid rgba(255, 42, 109, 0.5);
+            color: #ff85ad;
+        }
+
+        .r8-box {
+            margin-top: 14px;
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(5, 8, 17, 0.9);
+            border: 1.5px solid rgba(0, 240, 255, 0.45);
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.1);
+        }
+        .r8-head {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            margin-bottom: 12px;
+        }
+        .r8-head strong {
+            font-family: 'Orbitron', sans-serif; font-size: 14px; color: #fff;
+        }
+
+        .switch { position: relative; display: inline-block; width: 52px; height: 30px; }
+        .switch input { opacity: 0; width: 0; height: 0; margin: 0; }
+        .slider {
+            position: absolute; inset: 0; border-radius: 99px; cursor: pointer;
+            background: #232a3d; transition: 0.25s;
+        }
+        .slider::before {
+            content: ''; position: absolute; width: 22px; height: 22px; left: 4px; bottom: 4px;
+            border-radius: 50%; background: #fff; transition: 0.25s;
+        }
+        input:checked + .slider { background: var(--neon-g); box-shadow: 0 0 14px rgba(0, 255, 157, 0.5); }
+        input:checked + .slider::before { transform: translateX(22px); }
+
+        #toast {
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+            background: #0b1020; border: 1.5px solid var(--neon-c); color: #fff;
+            padding: 10px 16px; border-radius: 12px; font-size: 12px; z-index: 99;
+            max-width: 92vw; text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <iframe id="v23Frame" src="about:blank" referrerpolicy="no-referrer"></iframe>
+
+    <div class="shell">
+        <div class="top">
+            <div class="brand">CÂN CHECK R8</div>
+            <div class="badge" id="timerText">--:--:--</div>
+        </div>
+
+        <div class="kv"><span>IP</span><strong id="ipText">Đang lấy...</strong></div>
+
+        <div id="authBox">
+            <input type="text" id="keyInput" placeholder="Nhập Key" autocomplete="off">
+            <button class="btn btn-go" id="btnAuth" onclick="authAndLoad()">Kích Hoạt Panel</button>
+        </div>
+
+        <div id="r8Box" class="r8-box hidden">
+            <div class="r8-head">
+                <strong>CÂN CHECK R8</strong>
+                <label class="switch">
+                    <input type="checkbox" id="r8Toggle" onchange="onToggle()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="kv"><span>Trạng thái</span><strong id="stateText">Chưa bật</strong></div>
+            <div class="kv"><span>Server</span><strong id="serverText">157.66.218.117</strong></div>
+            <div class="kv"><span>Port</span><strong id="portText">4327</strong></div>
+
+            <button class="btn btn-sub" onclick="resetIP()">Reset IP</button>
+            <button class="btn btn-off" onclick="turnOff()">Tắt</button>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <script>
+        // Đổi thành link Cloudflare Worker của bạn
+        const V23_URL = 'https://v23-proxy.ngotansangdeptrai0904.workers.dev/';
+        const V23_FRAME = 'https://solitudepremium.click/solitude/v23.php';
+        const UI_SERVER = '157.66.218.117';
+        const UI_PORT = '4327';
+
+        let uuid = '';
+        let ip = '';
+        let keyCode = '';
+        let expiresAt = 0;
+        let timer = null;
+        let aimData = { file: 'cancheck.txt', name: 'CÂN CHECK R8', game_type: 'ff_normal' };
+        let busy = false;
+
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function initUUID() {
+            try { uuid = localStorage.getItem('panel_v2_uuid') || ''; } catch (_) {}
+            if (!/^ZENIS-[0-9A-F]{8}-[0-9A-F]{4}$/.test(uuid)) {
+                const hex = Array.from({ length: 12 }, () => Math.floor(Math.random() * 16).toString(16).toUpperCase()).join('');
+                uuid = `ZENIS-${hex.slice(0, 8)}-${hex.slice(8, 12)}`;
+                try { localStorage.setItem('panel_v2_uuid', uuid); } catch (_) {}
+            }
+            document.getElementById('v23Frame').src = `${V23_FRAME}?browser_uuid=${encodeURIComponent(uuid)}`;
+        }
+
+        async function loadIP() {
+            for (const u of ['https://api4.ipify.org?format=json', 'https://api.ipify.org?format=json']) {
+                try {
+                    const r = await fetch(u, { cache: 'no-store' });
+                    const d = await r.json();
+                    if (d && d.ip) {
+                        ip = String(d.ip).trim();
+                        document.getElementById('ipText').textContent = ip;
+                        return;
+                    }
+                } catch (_) {}
+            }
+            document.getElementById('ipText').textContent = 'Không rõ';
+        }
+
+        async function callV23(payload) {
+            const fd = new FormData();
+            Object.entries(payload).forEach(([k, v]) => fd.append(k, v));
+            const r = await fetch(V23_URL, { method: 'POST', body: fd });
+            return await r.json();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            if (!expiresAt) return;
+            const tick = () => {
+                const rem = Math.max(0, expiresAt - Math.floor(Date.now() / 1000));
+                const h = String(Math.floor(rem / 3600)).padStart(2, '0');
+                const m = String(Math.floor((rem % 3600) / 60)).padStart(2, '0');
+                const s = String(rem % 60).padStart(2, '0');
+                document.getElementById('timerText').textContent = rem > 0 ? `${h}:${m}:${s}` : 'HẾT HẠN';
+            };
+            tick();
+            timer = setInterval(tick, 1000);
+        }
+
+        async function authAndLoad() {
+            const k = document.getElementById('keyInput').value.trim();
+            if (!k) return toast('Nhập Key trước.');
+            const btn = document.getElementById('btnAuth');
+            btn.disabled = true;
+            btn.textContent = 'Đang kiểm tra...';
+
+            try {
+                const res = await callV23({
+                    action: 'check_key',
+                    key_code: k,
+                    browser_uuid: uuid,
+                    client_ip: ip
+                });
+                if (!res || res.status !== 'success') {
+                    return toast((res && res.message) || 'Key không hợp lệ.');
+                }
+                keyCode = k;
+                expiresAt = Number(res.expires_at || 0);
+                startTimer();
+
+                try {
+                    const list = await callV23({ action: 'get_aims', game_type: 'ff_normal' });
+                    const found = Array.isArray(list?.aims)
+                        ? list.aims.find(a => /r8|cancheck/i.test(`${a.name || ''} ${a.file || ''}`))
+                        : null;
+                    if (found) {
+                        aimData = {
+                            file: found.file || aimData.file,
+                            name: found.name || aimData.name,
+                            game_type: 'ff_normal'
+                        };
+                    }
+                } catch (_) {}
+
+                document.getElementById('serverText').textContent = UI_SERVER;
+                document.getElementById('portText').textContent = UI_PORT;
+                document.getElementById('authBox').classList.add('hidden');
+                document.getElementById('r8Box').classList.remove('hidden');
+                toast('Sẵn sàng CÂN CHECK R8.');
+            } catch (_) {
+                toast('Lỗi kết nối Worker.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Kích Hoạt Panel';
+            }
+        }
+
+        async function turnOn() {
+            if (busy || !keyCode) return;
+            busy = true;
+            try {
+                const res = await callV23({
+                    action: 'add_ip',
+                    key_code: keyCode,
+                    file_name: aimData.file,
+                    mod_type: aimData.name,
+                    game_type: aimData.game_type,
+                    browser_uuid: uuid,
+                    client_ip: ip
+                });
+                if (!res || res.status !== 'success') {
+                    document.getElementById('r8Toggle').checked = false;
+                    document.getElementById('stateText').textContent = 'Chưa bật';
+                    return toast((res && res.message) || 'Không bật được.');
+                }
+                if (res.ip) {
+                    ip = String(res.ip).trim();
+                    document.getElementById('ipText').textContent = ip;
+                }
+                if (res.expires_at) { expiresAt = Number(res.expires_at); startTimer(); }
+                document.getElementById('serverText').textContent = UI_SERVER;
+                document.getElementById('portText').textContent = UI_PORT;
+                document.getElementById('r8Toggle').checked = true;
+                document.getElementById('stateText').textContent = 'Đang bật';
+                toast(res.message || 'Đã bật CÂN CHECK R8.');
+            } catch (_) {
+                document.getElementById('r8Toggle').checked = false;
+                toast('Lỗi gọi Worker.');
+            } finally {
+                busy = false;
+            }
+        }
+
+        async function turnOff() {
+            if (busy) return;
+            busy = true;
+            try {
+                if (keyCode) {
+                    await callV23({
+                        action: 'remove_ip',
+                        key_code: keyCode,
+                        file_name: aimData.file,
+                        mod_type: aimData.name,
+                        game_type: aimData.game_type,
+                        client_ip: ip
+                    });
+                }
+            } catch (_) {}
+            document.getElementById('r8Toggle').checked = false;
+            document.getElementById('stateText').textContent = 'Chưa bật';
+            toast('Đã tắt CÂN CHECK R8.');
+            busy = false;
+        }
+
+        function onToggle() {
+            if (document.getElementById('r8Toggle').checked) turnOn();
+            else turnOff();
+        }
+
+        async function resetIP() {
+            if (!keyCode) return toast('Chưa có Key.');
+            try {
+                await callV23({
+                    action: 'reset_ip',
+                    key_code: keyCode,
+                    client_ip: ip,
+                    browser_uuid: uuid
+                });
+            } catch (_) {}
+            await loadIP();
+            toast('Đã reset IP.');
+        }
+
+        initUUID();
+        loadIP();
+    </script>
+</body>
+</html>
