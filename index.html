@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TANSANG — R8PRM</title>
+    <title>TANSANG - R8PRM</title>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -54,7 +54,7 @@
         }
         .brand {
             font-family: 'Orbitron', sans-serif;
-            font-size: 15px; font-weight: 900; letter-spacing: 0.08em;
+            font-size: 14px; font-weight: 900; letter-spacing: 0.06em;
             color: var(--neon-c);
             text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
         }
@@ -119,7 +119,7 @@
             margin-bottom: 12px;
         }
         .r8-head strong {
-            font-family: 'Orbitron', sans-serif; font-size: 14px; color: #fff;
+            font-family: 'Orbitron', sans-serif; font-size: 13px; color: #fff;
         }
 
         .switch { position: relative; display: inline-block; width: 52px; height: 30px; }
@@ -148,7 +148,7 @@
 
     <div class="shell">
         <div class="top">
-            <div class="brand">TANSANG — R8PRM</div>
+            <div class="brand">TANSANG - R8PRM</div>
             <div class="badge" id="timerText">--:--:--</div>
         </div>
 
@@ -156,12 +156,12 @@
 
         <div id="authBox">
             <input type="text" id="keyInput" placeholder="Nhập Key" autocomplete="off">
-            <button class="btn btn-go" id="btnAuth" onclick="authAndLoad()">Kích Hoạt Panel</button>
+            <button class="btn btn-go" id="btnAuth" onclick="authAndLoad()">Kích Hoạt</button>
         </div>
 
         <div id="r8Box" class="r8-box hidden">
             <div class="r8-head">
-                <strong>CÂN CHECK R8</strong>
+                <strong>TANSANG - R8PRM</strong>
                 <label class="switch">
                     <input type="checkbox" id="r8Toggle" onchange="onToggle()">
                     <span class="slider"></span>
@@ -287,12 +287,12 @@
                 document.getElementById('portText').textContent = UI_PORT;
                 document.getElementById('authBox').classList.add('hidden');
                 document.getElementById('r8Box').classList.remove('hidden');
-                toast('Sẵn sàng CÂN CHECK R8.');
+                toast('Sẵn sàng TANSANG - R8PRM.');
             } catch (_) {
                 toast('Lỗi kết nối Worker.');
             } finally {
                 btn.disabled = false;
-                btn.textContent = 'Kích Hoạt Panel';
+                btn.textContent = 'Kích Hoạt';
             }
         }
 
@@ -323,7 +323,7 @@
                 document.getElementById('portText').textContent = UI_PORT;
                 document.getElementById('r8Toggle').checked = true;
                 document.getElementById('stateText').textContent = 'Đang bật';
-                toast(res.message || 'Đã bật CÂN CHECK R8.');
+                toast(res.message || 'Đã bật TANSANG - R8PRM.');
             } catch (_) {
                 document.getElementById('r8Toggle').checked = false;
                 toast('Lỗi gọi Worker.');
@@ -349,7 +349,7 @@
             } catch (_) {}
             document.getElementById('r8Toggle').checked = false;
             document.getElementById('stateText').textContent = 'Chưa bật';
-            toast('Đã tắt CÂN CHECK R8.');
+            toast('Đã tắt TANSANG - R8PRM.');
             busy = false;
         }
 
